@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BahaGuide.Ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+
+  
+<style>
+    /* 1. يخلي الصفحة تمتد لكامل العرض وتلغي أي حصر في الوسط */
+    body {
+        align-items: stretch !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 2. الهيدر: يمتد من الحافة للحافة ويوزع العناصر */
+    .header {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important; /* هذا يوزع اللوجو يمين والكلام يسار أو العكس */
+        align-items: center !important;
+        padding: 15px 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 3. إلغاء أي قيود عرض كانت موجودة سابقاً */
+    .header-text, .main-content {
+        max-width: none !important;
+    }
+
+
+/* تنسيق عبارة انقر هنا الناعمة */
+.click-hint {
+    font-family: system-ui, -apple-system, sans-serif !important;
+    font-size: 12px !important;      /* 👈 خط صغيييير وناعم */
+    color: #94a3b8 !important;       /* 👈 لون رمادي هادئ وأنيق */
+    font-weight: 400 !important;      /* خط خفيف مو عريض */
+    margin-top: 2px !important;      /* مسافة صغيرة جداً تحت اسم المحافظة */
+    display: block !important;
+    text-align: right !important;    /* يتماشى مع محاذاة النص العربي */
+}
+
+
+        body {
+
+
+
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(180deg, #eef5f0 0%, #fdfcf7 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* الهيدر العلوي الأبيض - تم تعديل الترتيب لتصبح الصورة يمين */
+        .header {
+
+position: sticky;
+top: 0;
+z-index: 1000;
+
+
+            background-color: #ffffff;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* يبدأ من اليمين للبلدان العربية */
+            gap: 15px; /* مسافة بين اللوجو والكلام */
+            padding: 15px 24px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        /* اللوجو الدائري صار على اليمين الحين */
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #D4E8D4;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-title-en {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #2e5a27;
+            margin: 0;
+        }
+        
+        .header-title-en span {
+            color: #111111;
+        }
+
+        .header-title-ar {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111111;
+            margin: 3px 0 0 0;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            width: 90%;
+            max-width: 400px; /* تقليص العرض ليكون أنحف وأجمل */
+            text-align: center;
+            margin-top: 30px;
+            padding: 0 10px;
+        }
+
+        /* شارة رحلة مميزة تنتظرك */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e5ede6;
+            color: #2e5a27;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #111111;
+            margin: 0 0 8px 0;
+        }
+
+        .hero-title-green {
+            color: #2e5a27;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: #707070;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            padding: 0 10px;
+        }
+
+        /* تعديل حجم الأزرار لتصبح أصغر وأريح للعين */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* مسافة أقل بين الأزرار */
+            width: 75%; /* جعل عرض الأزرار أصغر وملموم */
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #e2e8f0; /* لون حدود أنعم */
+            border-radius: 25px; /* زوايا مستديرة ناعمة ومريحة للعين */
+            padding: 10px 20px; /* تقليل الحشو الداخلي لتصغير الزر */
+            font-size: 0.98rem; /* حجم خط أنعم */
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03); /* ظل خفيف جداً مريح للعين */
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        /* مكان صور الأيقونات الخاصة بكِ على اليسار */
+        .btn-icon {
+            width: 26px; /* حجم الأيقونة الصغير المناسب */
+            height: 46px;
+            object-fit: contain;
+            position: absolute;
+            left: 20px; /* تثبيتها على يسار الزر */
+        }
+
+        .nav-btn:active {
+            transform: scale(0.98);
+            background-color: #f8fafc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+
+
+        <img class="logo-img" src="https://i.ibb.co/MkjBzjKf/IMG-2306.pngauto=format&fit=crop&w=150&q=80" id="mainLogo" alt="Logo">
+        
+        <div class="header-text">
+            <h1 class="header-title-en">BahaGuide<span>.Ai</span></h1>
+            <h2 class="header-title-ar">منصة تِرحاب الباحة الذكية</h2>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="badge">
+            ✨ رحلة مميزة تنتظرك
+        </div>
+
+        <h3 class="hero-title">اهلًا وسهلًا !</h3>
+        <h3 class="hero-title-green">حياكم الله في الباحة<br>الخضراء وديار الجود</h3>
+
+        <p class="hero-subtitle">
+            منصتكم الذكية لتصميم خطة سياحية مخصصة ومبتكرة خطوة بخطوة
+        </p>
+
+        <div class="btn-container">
+            <button class="nav-btn">
+                أماكن سياحية مميزة
+                <img src="https://i.ibb.co/wNfWjh4Y/IMG-2311.jpg" class="btn-icon" alt="icon">
+            </button>
+
+            <button class="nav-btn">
+                خطط مخصصة لك
+                <img src="https://i.ibb.co/9mN7wxJG/IMG-2312.jpg" class="btn-icon" alt="icon">
+            </button>
+
+            <button class="nav-btn">
+                ذكاء اصطناعي متطور
+                <img src=" https://i.ibb.co/27JR4MBR/IMG-2313.jpg" class="btn-icon" alt="icon">
+            </button>
+        </div>
+    </div>
+
+<hr style="border: none; height: 1px; background: linear-gradient(to right, transparent, #dbdbdb 20%, #dbdbdb 80%, transparent); margin: 58px auto; width: 94%;">
+
+<div style="width: 85%; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; text-align: right; box-sizing: border-box; margin: 0 4% 25px auto;">
+    <h2 style="margin: 0; color: #2d3748; font-size: 20px; font-weight: bold; padding-right: 5px;"> مرّر لإكتشاف ابرز المحافظات والمعالم السياحية بمنطقة الباحة 🏔️</h2>
+</div>
+ 
+<div dir="rtl" style="width: 100%; display: block; clear: both; position: relative; direction: rtl;">
+
+    <div class="places-slider" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 16px; padding: 15px 4%; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; box-sizing: border-box; direction: rtl;">
+
+      <a href="al.html"
+class="slider-card" style="flex: 0 0 350px; width: 350px; min-width: 350px; max-width: 350px; box-sizing: border-box; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(0,0,0,0.06); text-decoration: none; display: block; background-color: #ffffff; -webkit-tap-highlight-color: transparent;">
+            <img src="https://i.ibb.co/7tf0pfGc/IMG-2315.jpg" style="width: 100%; height: 230px; object-fit: cover; display: block;" alt="مدينة الباحة">
+            <div class="slider-text" style="height: 75px; background: #ffffff; padding: 10px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #1e293b; text-align: right; box-sizing: border-box;">
+                <div style="font-weight: bold; font-size: 19px; width: 100%;">مدينة الباحة</div>
+                <span style="font-size: 12px; color: #94a3b8; font-weight: normal; margin-top: 2px; width: 100%; display: block;">انقر هنا</span>
+            </div>
+        </a>
+
+          <a href="B.html"
+class="slider-card" style="flex: 0 0 350px; width: 350px; min-width: 350px; max-width: 350px; box-sizing: border-box; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(0,0,0,0.06); text-decoration: none; display: block; background-color: #ffffff; -webkit-tap-highlight-color: transparent;">
+            <img src="https://i.ibb.co/7NjWrR1R/IMG-2326.jpg" style="width: 100%; height: 230px; object-fit: cover; display: block;" alt="محافظة بلجرشي">
+            <div class="slider-text" style="height: 75px; background: #ffffff; padding: 10px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #1e293b; text-align: right; box-sizing: border-box;">
+                <div style="font-weight: bold; font-size: 19px; width: 100%;">محافظة بلجرشي</div>
+                <span style="font-size: 12px; color: #94a3b8; font-weight: normal; margin-top: 2px; width: 100%; display: block;">انقر هنا</span>
+            </div>
+        </a>
+
+        <a href="man.html"
+class="slider-card" style="flex: 0 0 350px; width: 350px; min-width: 350px; max-width: 350px; box-sizing: border-box; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(0,0,0,0.06); text-decoration: none; display: block; background-color: #ffffff; -webkit-tap-highlight-color: transparent;">
+            <img src="https://i.ibb.co/PsK8tBzR/IMG-2337.jpg" style="width: 100%; height: 230px; object-fit: cover; display: block;" alt="محافظة المندق">
+            <div class="slider-text" style="height: 75px; background: #ffffff; padding: 10px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #1e293b; text-align: right; box-sizing: border-box;">
+                <div style="font-weight: bold; font-size: 19px; width: 100%;">محافظة المندق</div>
+                <span style="font-size: 12px; color: #94a3b8; font-weight: normal; margin-top: 2px; width: 100%; display: block;">انقر هنا</span>
+            </div>
+        </a>
+
+         <a href="mak.html"
+class="slider-card" style="flex: 0 0 350px; width: 350px; min-width: 350px; max-width: 350px; box-sizing: border-box; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(0,0,0,0.06); text-decoration: none; display: block; background-color: #ffffff; -webkit-tap-highlight-color: transparent;">
+            <img src="https://i.ibb.co/8L6bQSr8/IMG-2338.jpg" style="width: 100%; height: 230px; object-fit: cover; display: block;" alt="محافظة المخواة">
+            <div class="slider-text" style="height: 75px; background: #ffffff; padding: 10px 20px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #1e293b; text-align: right; box-sizing: border-box;">
+                <div style="font-weight: bold; font-size: 19px; width: 100%;">محافظة المخواة</div>
+                <span style="font-size: 12px; color: #94a3b8; font-weight: normal; margin-top: 2px; width: 100%; display: block;"> انقر هنا </span>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+
+
+
+
+<style>
+    .right-align-section {
+        direction: rtl !important;
+        text-align: right !important;
+        font-family: 'Tajawal', sans-serif !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .more-btn-container {
+        text-align: right !important;
+        padding-right: 24px !important;
+        margin-top: 30px !important;
+        margin-bottom: 20px !important;
+    }
+    .province-flex-container {
+        display: none; 
+        display: flex !important; 
+        flex-wrap: wrap !important; 
+        justify-content: flex-start !important; 
+        gap: 5px !important; 
+        padding: 0 24px !important; 
+        margin-bottom: 30px !important; 
+        opacity: 0; 
+        transition: opacity 0.4s ease !important;
+        direction: rtl !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .custom-province-card {
+        background: white !important; 
+        padding: 15px 20px !important; 
+        border-radius: 12px !important; 
+        text-align: center !important; 
+        font-weight: 500 !important; 
+        font-size: 15px !important; 
+        color: #334155 !important; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; 
+        cursor: pointer !important; 
+        transition: 0.2s !important; 
+        border: 1px solid #e2e8f0 !important;
+        flex: 1 1 calc(25% - 12px) !important; 
+        min-width: 120px !important; 
+        max-width: 180px !important; 
+        box-sizing: border-box !important;
+    }
+    .custom-province-card:hover {
+        background-color: #f8fafc !important;
+        border-color: #34d399 !important;
+        color: #10b981 !important;
+        transform: translateY(-2px) !important;
+    }
+    .custom-info-box {
+        display: none; 
+        margin: 10px 24px !important; 
+        padding: 20px !important; 
+        background-color: #ffffff !important; 
+        border-radius: 16px !important; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important; 
+        border-right: 5px solid #34d399 !important; 
+        animation: customFadeIn 0.3s ease-in-out !important;
+        text-align: right !important;
+    }
+    @keyframes customFadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="right-align-section">
+
+    <div class="more-btn-container">
+        <span id="more-btn" style="font-size: 14px; color: #94a3b8; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;">
+            المزيد <span id="arrow-icon" style="font-size: 10px; display: inline-block; vertical-align: middle;">▼</span>
+        </span>
+    </div>
+
+    <div id="provinces-grid" class="province-flex-container" style="display: none;">
+        <div class="custom-province-card" onclick="showProvinceInfo('alaqiq')">العقيق</div>
+        <div class="custom-province-card" onclick="showProvinceInfo('qilwah')">قلوة</div>
+        <div class="custom-province-card" onclick="showProvinceInfo('alqura')">القرى</div>
+        <div class="custom-province-card" onclick="showProvinceInfo('banihasan')">بني حسن</div>
+        <div class="custom-province-card" onclick="showProvinceInfo('ghamid')">غامد الزناد</div>
+        <div class="custom-province-card" onclick="showProvinceInfo('alhajrah')">الحجرة</div>
+    </div>
+
+    <div id="province-info-box" class="custom-info-box">
+        <div id="info-title" style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">اسم المحافظة</div>
+        <p id="info-text" style="font-size: 15px; line-height: 1.8; color: #475569; margin: 0;">المعلومات النصية ستظهر هنا...</p>
+    </div>
+
+</div>
+
+<script>
+(function() {
+    const moreBtn = document.getElementById('more-btn');
+    const provincesGrid = document.getElementById('provinces-grid');
+    const infoBox = document.getElementById('province-info-box');
+    const arrowIcon = document.getElementById('arrow-icon');
+
+    moreBtn.addEventListener('click', () => {
+        if (provincesGrid.style.display === 'none' || provincesGrid.style.display === '') {
+            provincesGrid.style.display = 'flex'; 
+            setTimeout(() => { provincesGrid.style.opacity = '1'; }, 10);
+            arrowIcon.innerHTML = '▲'; /* يلتف السهم للأعلى */
+        } else {
+            provincesGrid.style.opacity = '0';
+            infoBox.style.display = 'none'; /* إصلاح: يخفي صندوق المعلومات فوراً عند قفل المزيد */
+            setTimeout(() => { provincesGrid.style.display = 'none'; }, 400);
+            arrowIcon.innerHTML = '▼'; /* يعود السهم للأسفل */
+        }
+    });
+})();
+
+/* بنك المعلومات النصية الرسمي والخالي تماماً من أي إيموجيات */
+const provincesData = {
+    alaqiq: {
+        title: "محافظة العقيق",
+        text: "تمثل العقيق بوابة المنطقة الجوية حيث يقع فيها مطار الملك سعود بالباحة. تتميز بتضاريسها السهلية الواسعة ومناخها الدافئ، وتعرف كمركز رئيسي لإدارات حكومية وجامعة الباحة، وموطن لتربية الخيول الأصيلة ومزارع النخيل والوديان الشهيرة مثل وادي العقيق."
+    },
+    qilwah: {
+        title: "محافظة قلوة",
+        text: "تقع قلوة في قطاع تهامة وتعتبر ثاني أكبر مدنها. تمتاز بدفئها الشتوي الجاذب وتضاريسها التي تجمع بين الأودية الجارية والمزارع الخضراء. تضم معالم تراثية وبيئية مميزة مثل قصر بن رقوش بتهامة وأودية محلا، مما يضعها كمشتى رئيسي مفضل للزوار."
+    },
+    alqura: {
+        title: "محافظة القرى",
+        text: "تقع في الجهة الشمالية لمنطقة الباحة وتعتبر البوابة البرية الأولى للقادمين من الطائف. تتميز بطابعها الزراعي العريق وإنتاجها لأجود أنواع الفواكه الموسمية مثل الرمان، وتحتوي على إرث تاريخي عظيم يتمثل في القرى الأثرية والحصون القديمة المبنية بهندسة جبلية فريدة."
+    },
+    banihasan: {
+        title: "محافظة بني حسن",
+        text: "محافظة جبلية فاتنة تمتاز بكثافة غطائها النباتي وغاباتها الكثيفة التي يعانقها الضباب مثل غابة خيرة وشلالها الطبيعي الشهير شلال جدر. تعتبر الوجهة المفضلة لعشاق الطبيعة البكر والجلسات الهادئة المرتفعة وسط جريان المياه والهدوء المريح."
+    },
+    ghamid: {
+        title: "محافظة غامد الزناد",
+        text: "محافظة تهامية تجمع بتناغم فريد بين المرتفعات الجبلية الشاهقة والسهول الدافئة. تشتهر بزراعة الحبوب والنباتات العطرية وتتميز بطبيعتها البكر وأوديتها الهادئة، وتوفر مطلات جبلية رائعة تنحدر نحو تهامة تمنح الزائر شعوراً بالاستكشاف والمغامرة."
+    },
+    alhajrah: {
+        title: "محافظة الحجرة",
+        text: "تقع في أقصى الجزء الشمالي الغربي لقطاع تهامة، وتتميز بمناخها الدافئ جداً في فصل الشتاء وتضاريسها السهلية التي تتداخل مع الأودية الكبيرة مثل وادي عليب. تعتبر مقصداً شتوياً رائعاً لمحبي الكشتات والرحلات البرية المفتوحة."
+    }
+};
+
+function showProvinceInfo(key) {
+    const infoBox = document.getElementById('province-info-box');
+    const titleElement = document.getElementById('info-title');
+    const textElement = document.getElementById('info-text');
+    
+    titleElement.innerHTML = provincesData[key].title;
+    textElement.innerHTML = provincesData[key].text;
+    
+    infoBox.style.display = 'block';
+    infoBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختر طريقة تخطيط رحلتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إخفاء أي عنصر تكرر بالخطأ */
+        .duplicate-header, #duplicate-element { display: none !important; }
+
+        .header {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 20px 24px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fcfdfc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-section {
+            text-align: center;
+            max-width: 500px;
+            margin: 40px 0 35px 0;
+        }
+
+        .main-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #111827;
+            margin: 0 0 8px 0;
+        }
+
+        .sub-title {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.4;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .cards-container {
+            width: 90%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .planning-card {
+            background-color: #ffffff;
+            border: 1px solid #d1e2d3; 
+            border-radius: 24px;
+            padding: 25px 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .planning-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .icon-wrapper {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background-color: #edf7f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-icon-img {
+            width: 56px;  
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .card-title {
+            font-size: 21px;
+            font-weight: 800;
+            color: #000000;
+            margin: 0 0 6px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            font-weight: 700;
+            color: #6b7280;
+            line-height: 1.4;
+            margin: 0 0 15px 0;
+            max-width: 90%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-footer {
+            width: 100%;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            margin-top: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-link {
+            font-size: 15px;
+            font-weight: 700;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-glow-bg {
+            position: absolute;
+            top: -30px;  
+            left: -30px; 
+            width: 140px; 
+            height: 140px; 
+            background: radial-gradient(circle, rgba(212, 238, 222, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none; 
+            z-index: 1; 
+        }
+
+        .badge-advanced {
+            background-color: #edf7f2;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 200px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="header-section">
+        <h1 class="main-title">اختر طريقة تخطيط رحلتك</h1>
+        <p class="sub-title">يمكنك استخدام الاستبيان السريع أو المحادثة الذكية مع مرشدك تِرحاب</p>
+    </div>
+
+    <div class="cards-container">
+        <a href="https://travel-guide-planner--ranama565wfm.replit.app/" class="planning-card">
+            <div class="icon-wrapper">
+                <img src="https://i.ibb.co/bjmqtym5/IMG-2364.jpg" alt="استبيان سريع" class="card-icon-img">
+            </div>
+            <h2 class="card-title">استبيان سريع</h2>
+            <p class="card-desc">أجب على أسئلة بسيطة واحصل على خطتك السياحية في ثوانٍ</p>
+            <div class="card-footer">
+                <div class="card-link">ابدأ الآن &larr;</div>
+            </div>
+        </a>
+
+        <a href="https://tir-hb-lb-h--alghamdi2010201.replit.app/" class="planning-card">
+            <div class="card-glow-bg"></div>
+            <div class="icon-wrapper">
+                <img src="https://i.ibb.co/SD35kD5P/IMG-2365.jpg" alt="محادثة ذكية" class="card-icon-img">
+            </div>
+            <h2 class="card-title">محادثة ذكية</h2>
+            <p class="card-desc">تحدث مع تِرحاب، مرشدك الذكي، واحصل على خطة مخصصة بالكامل</p>
+            <div class="card-footer">
+                <div class="card-link">ابدأ المحادثة &larr;</div>
+                <div class="badge-advanced">تجربة متقدمة</div>
+            </div>
+        </a>
+    </div>
+
+
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3 class="footer-title">منصة تِرحاب</h3>
+        <p class="footer-text">
+            نساعدك في استكشاف أجمل وجهات الباحة بكل سهولة 
+وذكاء.
+
+        </p>
+        <p class="footer-copyright">
+            جميع الحقوق محفوظة &copy; 2026
+        </p>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        width: 100%;
+        background-color: #fcfdfc; /* نفس لون خلفية الصفحة */
+        padding: 30px 20px;
+        text-align: center;
+        border-top: 1px solid #eaeaea;
+        margin-top: 40px;
+        box-sizing: border-box;
+    }
+
+    .footer-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 10px 0;
+    }
+
+    .footer-text {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0 0 15px 0;
+        line-height: 1.5;
+    }
+
+    .footer-copyright {
+        font-size: 12px;
+        color: #9ca3af;
+        margin: 0;
+    }
+</style>
+
+
+</body>
+</html>
